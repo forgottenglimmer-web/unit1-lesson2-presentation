@@ -1,0 +1,440 @@
+:root {
+    /* Color Palette */
+    --deep-navy: #0B132B;
+    --slate-gray: #475D6D;
+    --burnt-orange: #CC5500;
+    --burnt-orange-hover: #E66000;
+    --muted-gold: #D4AF37;
+    --text-light: #F5F7FA;
+    --text-dark: #1A202C;
+    
+    /* Glassmorphism */
+    --glass-bg: rgba(11, 19, 43, 0.85);
+    --glass-border: rgba(71, 93, 109, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #000;
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+.presentation-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Base Glass Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 3rem;
+    max-width: 900px;
+    width: 90%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Typography */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--slate-gray);
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    color: var(--burnt-orange);
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+}
+
+p, li {
+    font-size: 1.15rem;
+    line-height: 1.6;
+}
+
+/* Editorial Style Elements */
+.editorial-header {
+    border-bottom: 2px solid var(--burnt-orange);
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.lesson-tag {
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--burnt-orange);
+    font-size: 0.9rem;
+}
+
+.intro-text {
+    font-size: 1.4rem;
+    font-style: italic;
+    color: #CBD5E1;
+    border-left: 4px solid var(--slate-gray);
+    padding-left: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Two Column Layout (Slide 2) */
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1000px;
+}
+
+.image-frame {
+    background: #fff;
+    padding: 10px 10px 40px 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    transform: rotate(2deg);
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    filter: sepia(0.3) contrast(1.1);
+}
+
+.image-caption {
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Vocab Sidebar */
+.vocab-sidebar {
+    background: rgba(71, 93, 109, 0.2);
+    border-left: 3px solid var(--muted-gold);
+    padding: 1rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+    position: relative;
+}
+
+.vocab-sidebar ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.vocab-word {
+    color: var(--muted-gold);
+    font-weight: 600;
+    cursor: help;
+    border-bottom: 1px dashed var(--muted-gold);
+}
+
+.def-box {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: var(--text-light);
+    background: var(--slate-gray);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    min-height: 40px;
+}
+
+/* Split Screen Conflict (Slide 3) */
+.full-width-panel {
+    max-width: 1100px;
+    padding: 2rem;
+}
+
+.center-title { text-align: center; }
+.center-subtitle { text-align: center; margin-bottom: 2rem; color: var(--slate-gray); font-style: italic;}
+
+.split-screen {
+    display: flex;
+    position: relative;
+    gap: 2rem;
+    height: 450px;
+}
+
+.split-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0,0,0,0.4);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--slate-gray);
+}
+
+.split-image-container {
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.split-image-container img {
+    width: 200%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+}
+
+.clip-left { left: 0; }
+.clip-right { right: 0; }
+
+.split-text {
+    padding: 1.5rem;
+}
+
+.split-text h3 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 1px solid var(--slate-gray);
+    padding-bottom: 0.5rem;
+}
+
+.agency-side {
+    border-color: var(--burnt-orange);
+    box-shadow: 0 0 20px rgba(204, 85, 0, 0.2);
+}
+
+.agency-side h3 {
+    color: var(--burnt-orange);
+    border-bottom-color: var(--burnt-orange);
+}
+
+.vs-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--deep-navy);
+    color: var(--text-light);
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+    border: 2px solid var(--slate-gray);
+    z-index: 5;
+}
+
+/* Character Lab (Slide 4) */
+.workshop-panel {
+    max-width: 900px;
+}
+
+.action-tag {
+    background: var(--burnt-orange);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.bio-card {
+    background: rgba(255,255,255,0.05);
+    border-left: 4px solid var(--slate-gray);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: 4px;
+}
+
+.stereotype-text {
+    font-style: italic;
+    color: #94A3B8;
+}
+
+.lab-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+label {
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+input[type="text"], textarea {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid var(--slate-gray);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--burnt-orange);
+}
+
+.action-btn {
+    background: var(--burnt-orange);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 1rem;
+}
+
+.action-btn:hover {
+    background: var(--burnt-orange-hover);
+}
+
+/* Success Overlay */
+.success-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(11, 19, 43, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    z-index: 20;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.success-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.success-box {
+    text-align: center;
+    background: var(--slate-gray);
+    padding: 3rem;
+    border-radius: 12px;
+    border: 2px solid var(--burnt-orange);
+}
+
+.success-box h2 {
+    color: white;
+    margin-bottom: 1rem;
+    border: none;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    margin-top: 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.secondary-btn:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+/* Navigation Controls */
+.nav-controls {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    z-index: 20;
+    background: rgba(11, 19, 43, 0.9);
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    border: 1px solid var(--slate-gray);
+}
+
+.nav-button {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.nav-button:hover {
+    color: var(--burnt-orange);
+    transform: scale(1.05);
+}
+
+.progress-indicator {
+    color: var(--slate-gray);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+#currentSlide {
+    color: var(--text-light);
+}
